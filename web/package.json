@@ -1,0 +1,23 @@
+{
+  "name": "workshop-wizard-demo-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "basiq-ui": "https://registry.npmjs.org/basiq-ui/-/basiq-ui-0.1.0-beta.0.tgz",
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.8",
+    "@types/node": "24.13.3",
+    "typescript": "6.0.3",
+    "vite": "8.2.0",
+    "vue-tsc": "3.3.9"
+  }
+}
