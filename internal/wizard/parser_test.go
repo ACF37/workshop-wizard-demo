@@ -117,6 +117,27 @@ func TestInputMustOccupyWholeLine(t *testing.T) {
 	}
 }
 
+func TestCompactValueSyntaxInHeadings(t *testing.T) {
+	source := "# [[course.name]]\n## [[course.name]]\n### 対象: [[course.target]]"
+	document, err := Parse(source)
+	if err != nil {
+		t.Fatalf("Parse() error = %v", err)
+	}
+
+	page := document.Pages[0]
+	if page.Title != "[[course.name]]" {
+		t.Fatalf("Page.Title = %q", page.Title)
+	}
+	want := []Node{
+		{Type: "heading", Text: "[[course.name]]", Level: 1},
+		{Type: "heading", Text: "[[course.name]]", Level: 2},
+		{Type: "heading", Text: "対象: [[course.target]]", Level: 3},
+	}
+	if !reflect.DeepEqual(page.Nodes, want) {
+		t.Fatalf("Nodes = %#v, want %#v", page.Nodes, want)
+	}
+}
+
 func TestVariableLengthFencesAndLiteralCode(t *testing.T) {
 	source := "# Page\n\n````copy\n外側では [[ course.name ]] を展開する\n``` は本文\n````\n\n```go\n[[ course.unknown ]]\n---\n```"
 	document, err := Parse(source)
@@ -255,7 +276,7 @@ func TestWorkshopContent(t *testing.T) {
 		t.Fatalf("Parse(workshop.md) error = %v", err)
 	}
 
-	wantTitles := []string{"講習会を企画する", "開催準備をする", "告知する"}
+	wantTitles := []string{"講習会の企画", "各所へ連絡しよう！", "告知する"}
 	if len(document.Pages) != len(wantTitles) {
 		t.Fatalf("len(Pages) = %d, want %d", len(document.Pages), len(wantTitles))
 	}

@@ -54,12 +54,14 @@ cd web && npm run build
 デモ定義は [`content/workshop.md`](content/workshop.md) です。扱う特殊構文は次だけです。
 
 ````text
-{{ course.name }}   入力欄
-[[ course.name ]]   保存済みの値
+{{course.name}}     入力欄
+[[course.name]]     保存済みの値（見出し、本文、タスク、copy内で利用可）
 - [ ]               チェック可能なタスク
 ```copy             コピー可能な文章
 ---                 ページ区切り
 ````
+
+`{{ course.name }}`や`[[ course.name ]]`のように、括弧の内側へ空白を入れた書き方も利用できます。
 
 ParserはGo、RendererはVueに分離しています。条件分岐、ループ、include、API呼び出し、任意式評価は実装していません。
 

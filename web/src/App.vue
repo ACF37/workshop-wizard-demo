@@ -5,7 +5,7 @@ import { ApiError, createRun, getRun, getWizard, patchRun } from "./api";
 import CompletionView from "./components/CompletionView.vue";
 import WizardNode from "./components/WizardNode.vue";
 import type { Course, RunPatch, WizardDocument, WizardRun } from "./types";
-import { courseKey } from "./value";
+import { courseKey, expandValues } from "./value";
 
 const runStorageKey = "workshop-wizard-demo.run-id";
 
@@ -30,6 +30,11 @@ const currentPage = computed(() => {
 const progressText = computed(() => {
   if (!wizardDocument.value || !run.value) return "";
   return `${run.value.currentPage + 1} / ${wizardDocument.value.pages.length}`;
+});
+
+const currentPageTitle = computed(() => {
+  if (!currentPage.value || !run.value) return "";
+  return expandValues(currentPage.value.title, run.value.course);
 });
 
 async function startNewRun(): Promise<WizardRun> {
@@ -188,7 +193,7 @@ onBeforeUnmount(() => {
             <span>ステップ {{ progressText }}</span>
           </div>
 
-          <BasiqCard :title="currentPage.title">
+          <BasiqCard :title="currentPageTitle">
             <div class="wizard-content">
               <WizardNode
                 v-for="(node, index) in currentPage.nodes"

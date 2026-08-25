@@ -59,7 +59,7 @@ Vault handoff: `<vault>/Projects/Active/workshop-wizard-demo/Handoff.md`
 
 ## 未決事項
 
-- 内製アンケートサービスの実URL。
+- なし。内製アンケートサービスの実URLは試遊の完了条件に含めず、今後必要なら全体プロダクトのα版でフィードバック収集方法と合わせて判断する。
 
 ## 元になったVault記録
 

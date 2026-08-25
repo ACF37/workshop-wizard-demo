@@ -30,7 +30,7 @@ const headingTag = computed(() => (props.node.level >= 3 ? "h3" : "h2"));
     v-if="node.type === 'heading' && node.level > 1"
     class="section-heading"
   >
-    {{ node.text }}
+    {{ expandedText }}
   </component>
 
   <p v-else-if="node.type === 'paragraph'" class="wizard-paragraph">

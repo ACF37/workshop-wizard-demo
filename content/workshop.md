@@ -1,26 +1,33 @@
-# 講習会を企画する
+# 講習会の企画
+
+まずは講習会の名前を教えてください！
 
 {{ course.name }}
 
+次に、この講習会で扱う内容について教えてください！
+
 {{ course.description }}
 
+この講習会は誰をターゲットにしていますか？
+
 {{ course.target }}
+
+この講習会は何ができるようになることを目指しますか？
 
 {{ course.goal }}
 
 ## 入力内容
 
-講習会名: [[ course.name ]]
+### [[course.name]]
 
-[[ course.description ]]
+[[course.description]]
 
-対象: [[ course.target ]]
-
-受講後のゴール: [[ course.goal ]]
+- 対象: [[course.target]]
+- 目標: [[course.goal]]
 
 ---
 
-# 開催準備をする
+# 各所へ連絡しよう！
 
 {{ course.datetime }}
 
@@ -28,7 +35,7 @@
 
 ## knoQ
 
-- [ ] knoQに [[ course.name ]] のページを作成する
+- [ ] knoQに [[course.name]] のページを作成する
 - [ ] 講習会の内容を記載する
 - [ ] 対象者と受講後のゴールを記載する
 
